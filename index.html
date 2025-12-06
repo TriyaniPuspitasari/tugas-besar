@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TRIYA — Fashion Elegan</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="left">
+        <div class="logo">TRIYA</div>
+        <nav class="main-nav">
+          <a href="#wanita">WANITA</a>
+          <a href="#pria">PRIA</a>
+        </nav>
+      </div>
+
+      <div class="right">
+        <div class="icon search-icon" title="Search">🔍</div>
+        <div class="icon wishlist-icon" title="Wishlist">♡</div>
+        <div class="icon user-icon" title="Account">👤</div>
+        <div class="icon cart-icon" id="open-cart" title="Cart">🛒 <span id="cart-count">0</span></div>
+        <button id="menu-toggle" class="burger" aria-label="menu">☰</button>
+      </div>
+    </div>
+
+    <!-- filter row -->
+    <div class="container filter-row">
+      <div class="filters">
+        <input id="search" type="search" placeholder="Cari produk, mis. 'kemeja putih'..." />
+        <select id="category-filter">
+          <option value="all">Semua Kategori</option>
+          <option value="baju">Baju</option>
+          <option value="celana">Celana</option>
+          <option value="belt">Belt</option>
+        </select>
+        <select id="sort">
+          <option value="popular">Terpopuler</option>
+          <option value="price-asc">Harga: Rendah → Tinggi</option>
+          <option value="price-desc">Harga: Tinggi → Rendah</option>
+        </select>
+      </div>
+      <div class="filter-actions">
+        <button id="clear-filters" class="btn-ghost">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>HEAT & STYLE</h1>
+        <p>Tampilan elegan — koleksi baju, celana, dan belt pilihan.</p>
+        <a href="#produk" class="cta">Shop the Collection</a>
+      </div>
+      <div class="hero-img" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <main class="container">
+    <section id="produk" class="section">
+      <h2 class="section-title">Koleksi Populer</h2>
+      <div id="products-grid" class="products-grid" aria-live="polite">
+        <!-- JS will render product cards here -->
+      </div>
+
+      <!-- simple pagination (demo) -->
+      <div class="pagination">
+        <button id="prev-page" class="page-btn">‹</button>
+        <span id="page-info">1 / 1</span>
+        <button id="next-page" class="page-btn">›</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- MINI CART (sidebar) -->
+  <aside id="mini-cart" class="mini-cart" aria-hidden="true">
+    <div class="mini-cart-head">
+      <h3>Keranjang</h3>
+      <button id="close-cart" aria-label="Tutup">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="mini-cart-footer">
+      <div class="total">Total: <strong id="cart-total">Rp 0</strong></div>
+      <div class="cart-actions">
+        <button id="checkout" class="btn-primary">Checkout</button>
+        <button id="clear-cart" class="btn-ghost">Kosongkan</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>TRIYA</h4>
+          <p>Fashion elegan — berkualitas & nyaman.</p>
+        </div>
+        <div>
+          <h4>Bantuan</h4>
+          <ul>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Refund</a></li>
+            <li><a href="#">Kontak</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Info</h4>
+          <ul>
+            <li><a href="#">Tentang Kami</a></li>
+            <li><a href="#">Karir</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">© 2025 TRIYA — All rights reserved</div>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIF -->
+  <div id="toast" class="toast" aria-live="assertive"></div>
+
+  <!-- audio -->
+  <audio id="notifSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3f2cbdac70.mp3?filename=click-124467.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — TRIYA</title>
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        (function() {
+            emailjs.init("yLV2RJMKng-XnIgJs"); 
+        })();
+    </script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f4f4f4;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #bbb;
+        }
+        button {
+            padding: 12px 20px;
+            background: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #333;
+        }
+        h1 {
+            text-align: center;
+        }
+        #status {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Checkout</h1>
+<p style="text-align:center;">Silakan isi data berikut untuk menyelesaikan pembelian.</p>
+
+<div class="box">
+
+    <form id="checkoutForm">
+
+        <label>Nama Lengkap</label>
+        <input type="text" name="nama" required>
+
+        <label>Nomor HP / WhatsApp</label>
+        <input type="text" name="nomor" required>
+
+        <label>Alamat Lengkap</label>
+        <textarea name="alamat" required></textarea>
+
+        <label>Metode Pembayaran</label>
+        <select name="metode" required>
+            <option value="">-- Pilih Pembayaran --</option>
+            <option value="Transfer Bank">Transfer Bank</option>
+            <option value="COD (Bayar di tempat)">COD</option>
+            <option value="QRIS">QRIS</option>
+        </select>
+
+        <label>Catatan (opsional)</label>
+        <textarea name="catatan"></textarea>
+
+        <!-- Produk dari keranjang -->
+        <input type="hidden" name="produk" id="produkInput">
+
+        <button type="submit">Kirim Checkout</button>
+
+    </form>
+
+    <p id="status"></p>
+
+</div>
+
+<script>
+    /* ========================================================
+       Ambil data produk dari localStorage
+    ======================================================== */
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let listProduk = "";
+
+    cart.forEach(item => {
+        listProduk += `${item.nama} - ${item.ukuran} - Rp${item.harga}\n`;
+    });
+
+    document.getElementById("produkInput").value = listProduk;
+
+    /* ========================================================
+       Kirim Email ke Gmail dengan EmailJS
+    ======================================================== */
+    document.getElementById("checkoutForm").addEventListener("submit", function(e){
+        e.preventDefault();
+
+        emailjs.send("service_3aqvbkt", "template_gf1o7vf", {
+            nama: this.nama.value,
+            nomor: this.nomor.value,
+            alamat: this.alamat.value,
+            metode: this.metode.value,
+            catatan: this.catatan.value,
+            produk: document.getElementById("produkInput").value
+        })
+        .then(() => {
+            document.getElementById("status").style.color = "green";
+            document.getElementById("status").innerText = "Checkout berhasil! Data berhasil dikirim ke email.";
+            this.reset();
+        }, (err) => {
+            document.getElementById("status").style.color = "red";
+            document.getElementById("status").innerText = "Checkout gagal dikirim: " + JSON.stringify(err);
+        });
+    });
+</script>
+
+</body>
+</html>

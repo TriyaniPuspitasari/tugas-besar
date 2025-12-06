@@ -1,0 +1,130 @@
+:root{
+  --container: 1180px;
+  --bg: #ffffff;
+  --muted: #6b6b6b;
+  --accent: #111111;
+  --gold: #c79b2b;
+  --soft: #f5f5f5;
+  --radius: 12px;
+  --shadow: 0 6px 20px rgba(16,16,16,0.08);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color:var(--accent);
+  background:var(--soft);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* container */
+.container{max-width:var(--container);margin:0 auto;padding:0 20px}
+
+/* Header */
+.site-header{position:sticky;top:0;background:rgba(255,255,255,0.98);backdrop-filter:blur(4px);border-bottom:1px solid #eee;z-index:60}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.left{display:flex;align-items:center;gap:28px}
+.logo{font-weight:700;font-size:20px;color:var(--gold);letter-spacing:1px}
+.main-nav a{margin-right:14px;text-decoration:none;color:#444;font-weight:600;font-size:13px}
+.main-nav a:hover{color:var(--accent)}
+
+/* right icons */
+.right{display:flex;align-items:center;gap:12px}
+.icon{font-size:18px;color:#333;cursor:pointer;opacity:0.85}
+.burger{display:none;background:transparent;border:none;font-size:20px;cursor:pointer}
+
+/* filter row */
+.filter-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:0;border-bottom:1px solid #f0f0f0}
+.filters{display:flex;gap:12px;align-items:center}
+.filters input[type="search"], .filters select{
+  padding:10px 12px;border-radius:8px;border:1px solid #e6e6e6;background:white;font-size:14px;min-width:200px
+}
+.btn-ghost{background:transparent;border:1px solid #e6e6e6;padding:8px 12px;border-radius:8px;cursor:pointer}
+
+/* hero */
+.hero{background:linear-gradient(90deg, rgba(0,0,0,0.04), rgba(0,0,0,0.02));padding:48px 0}
+.hero-inner{display:flex;align-items:center;gap:32px}
+.hero-text{flex:1}
+.hero-text h1{font-size:40px;margin:0 0 12px;color:var(--accent);letter-spacing:1px}
+.hero-text p{color:var(--muted);margin:0 0 18px}
+.cta{display:inline-block;background:var(--gold);color:#111;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700}
+.hero-img{flex:1;height:500px;background-image:url('tsirt.jpg') ;background-size:cover;border-radius:12px;box-shadow:var(--shadow)}
+
+/* products grid */
+.section-title{font-size:22px;margin:28px 0 12px}
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+  margin-bottom:18px;
+}
+
+/* product card */
+.card{
+  background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .18s ease, box-shadow .18s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 36px rgba(16,16,16,0.12)}
+.card .media{height:320px;background:#f8f8f8;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card .media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .media img{transform:scale(1.06)}
+.card .body{padding:14px 16px;flex:1;display:flex;flex-direction:column}
+.card h3{margin:6px 0 6px;font-size:16px;font-weight:600}
+.card .meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+.price{font-weight:700;color:var(--accent);margin-top:auto;font-size:15px}
+.controls{display:flex;gap:8px;align-items:center;margin-top:12px}
+.btn-primary{background:var(--accent);color:white;padding:10px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+.icon-btn{background:transparent;border:1px solid #eee;padding:8px;border-radius:8px;cursor:pointer}
+
+/* pagination */
+.pagination{display:flex;justify-content:center;align-items:center;gap:12px;padding:10px 0;color:var(--muted)}
+.page-btn{background:white;border:1px solid #eee;padding:8px 12px;border-radius:6px;cursor:pointer}
+
+/* mini cart */
+.mini-cart{
+  position:fixed;right:20px;top:100px;width:360px;background:white;border-radius:12px;box-shadow:0 20px 60px rgba(16,16,16,0.18);padding:12px;z-index:80;transform:translateX(420px);transition:transform .35s cubic-bezier(.2,.9,.3,1);max-height:70vh;overflow:auto;
+}
+.mini-cart.open{transform:translateX(0)}
+.mini-cart-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid #f0f0f0;margin-bottom:8px}
+.cart-items{display:flex;flex-direction:column;gap:10px;padding:6px 0}
+.cart-row{display:flex;align-items:center;gap:10px}
+.cart-row img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.cart-row .info{flex:1}
+.qty-controls{display:flex;gap:6px;align-items:center;margin-top:6px}
+.qty-controls button{padding:6px 8px;border-radius:6px;border:1px solid #eee;background:#fff;cursor:pointer}
+.mini-cart-footer{border-top:1px solid #f0f0f0;padding-top:10px;margin-top:10px;display:flex;flex-direction:column;gap:10px}
+
+/* toast */
+.toast{
+  position:fixed;right:28px;bottom:28px;background:var(--accent);color:white;padding:12px 16px;border-radius:10px;box-shadow:0 8px 30px rgba(16,16,16,0.18);opacity:0;transform:translateY(16px);transition:all .32s ease;z-index:200;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* footer */
+.site-footer{background:#fff;border-top:1px solid #f0f0f0;padding:28px 0;margin-top:48px}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+.footer-grid h4{margin:0 0 8px}
+.footer-grid ul{list-style:none;padding:0;margin:0}
+.footer-grid ul li{margin:8px 0}
+
+/* responsiveness */
+@media (max-width:1100px){
+  .products-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-img{height:240px}
+}
+@media (max-width:820px){
+  .main-nav{display:none}
+  .burger{display:inline-block}
+  .filters input, .filters select{min-width:140px}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-inner{flex-direction:column}
+  .hero-img{height:200px}
+  .mini-cart{width:92%;right:4%}
+}
+@media (max-width:480px){
+  .products-grid{grid-template-columns:1fr}
+  .header-inner{padding:10px 0}
+  .filter-row{flex-direction:column;gap:10px}
+  .filters{width:100%;justify-content:space-between}
+}
